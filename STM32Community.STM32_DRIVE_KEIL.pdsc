@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package schemaVersion="1.7.7" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Open-CMSIS-Pack/Open-CMSIS-Pack.github.io/master/schema/PACK.xsd">
+  <vendor>STM32Community</vendor>
+  <name>STM32_DRIVE_KEIL</name>
+  <title>STM32 Universal Driver Kit for Keil MDK</title>
+  <description>Comprehensive STM32 HAL driver package with universal printf support, board initialization utilities, and ready-to-use examples for Keil µVision development environment.</description>
+  <version>1.1.22</version>
+  <license>LICENSE</license>
+  
+  <releaseType>production</releaseType>
+  
+  <releases>
+    
+    
+    
+    
+    <release version="1.1.22" date="2026-04-11">
+      <description>Auto-Detection with Main Function Patch: Automatic STM32 device detection, linker-based main() patching (--wrap=main), default UART1, comprehensive documentation, and full IDE support.</description>
+    </release>
+    <release version="1.1.21" date="2026-04-11">
+      <description>Auto-Detection with Main Function Patch: Automatic STM32 device detection, linker-based main() patching (--wrap=main), default UART1, comprehensive documentation, and full IDE support.</description>
+    </release>
+    <release version="1.1.20" date="2026-04-11">
+      <description>Auto-Detection with Main Function Patch: Automatic STM32 device detection, linker-based main() patching (--wrap=main), default UART1, comprehensive documentation, and full IDE support.</description>
+    </release>
+    <release version="1.1.19" date="2026-04-11">
+      <description>Auto-Detection with Main Function Patch: Automatic STM32 device detection, linker-based main() patching (--wrap=main), default UART1, comprehensive documentation, and full IDE support.</description>
+    </release>
+    <release version="1.1.17" date="2026-04-11">
+      <description>Production Release: Complete Auto-Detection with Main Function Patch initialization. Features automatic STM32 device detection (23 series), linker-based main() patching (--wrap=main), default UART1 configuration, comprehensive guides (600+ lines), Python configuration wizard, and full IDE support (Keil/CubeIDE/MCUXpresso).</description>
+    </release>
+    <release version="1.1.16" date="2026-04-11">
+      <description>Added AUTO_DETECTION_MAIN_PATCH_SUMMARY.md - comprehensive feature summary and reference documentation.</description>
+    </release>
+    <release version="1.1.15" date="2026-04-11">
+      <description>Added Python configuration wizard (hal_printf_config_wizard.py) for interactive UART selection. Updated PDSC with UI configuration options for Auto-Detection and Main-Patch components.</description>
+    </release>
+    <release version="1.1.14" date="2026-04-11">
+      <description>Added hal_printf_main_patch.c/h files implementing linker-based main() function patching. Supports --wrap=main for transparent automatic printf initialization before main() runs.</description>
+    </release>
+    <release version="1.1.13" date="2026-04-11">
+      <description>Production Release: Added universal printf bridging library with multi-compiler support (Arm Compiler 5/6, GCC, IAR), one-click UART integration, comprehensive documentation, integration templates, and working examples.</description>
+    </release>
+    <release version="1.0.0" date="2025-01-01">
+      <description>Initial Release: Core STM32 HAL driver framework with board initialization support and basic examples.</description>
+    </release>
+  </releases>
+  
+  <keywords>
+    <keyword>STM32</keyword>
+    <keyword>HAL</keyword>
+    <keyword>Driver</keyword>
+    <keyword>Printf</keyword>
+    <keyword>UART</keyword>
+    <keyword>Keil</keyword>
+    <keyword>MDK</keyword>
+  </keywords>
+  
+
+  
+  <!-- ============================================================================ -->
+  <!-- Device Support Definition -->
+  <!-- ============================================================================ -->
+  <devices>
+    <!-- STM32F4 Series -->
+    <family Dfamily="STM32F4xx" Dvendor="STMicroelectronics:13">
+      <processor Pname="Cortex-M4" Punits="1" Pcore="Cortex-M4" Pdtz="M4" PFPU="SP_FPU" Pmpu="MPU" Pendian="Little-endian" Pclk="168000000"/>
+      
+      <device Dname="STM32F407VG">
+        <processor Pname="Cortex-M4" Punits="1"/>
+        <memory name="IROM1" start="0x08000000" size="0x00100000" startup="1" default="1"/>
+        <memory name="IRAM1" start="0x20000000" size="0x00020000" default="1"/>
+        <memory name="IRAM2" start="0x2001C000" size="0x00004000" default="1"/>
+        <memory name="IRAM3" start="0x60000000" size="0x00010000" default="1"/>
+      </device>
+      
+      <device Dname="STM32F405RG">
+        <processor Pname="Cortex-M4" Punits="1"/>
+        <memory name="IROM1" start="0x08000000" size="0x00100000" startup="1" default="1"/>
+        <memory name="IRAM1" start="0x20000000" size="0x00020000" default="1"/>
+        <memory name="IRAM2" start="0x2001C000" size="0x00004000" default="1"/>
+      </device>
+      
+      <device Dname="STM32F417VG">
+        <processor Pname="Cortex-M4" Punits="1"/>
+        <memory name="IROM1" start="0x08000000" size="0x00100000" startup="1" default="1"/>
+        <memory name="IRAM1" start="0x20000000" size="0x00020000" default="1"/>
+        <memory name="IRAM2" start="0x2001C000" size="0x00004000" default="1"/>
+        <memory name="IRAM3" start="0x60000000" size="0x00010000" default="1"/>
+      </device>
+    </family>
+    
+    <!-- STM32H7 Series -->
+    <family Dfamily="STM32H7xx" Dvendor="STMicroelectronics:13">
+      <processor Pname="Cortex-M7" Punits="1" Pcore="Cortex-M7" Pdtz="M7" Pclk="480000000"/>
+      
+      <device Dname="STM32H743ZI">
+        <processor Pname="Cortex-M7" Punits="1"/>
+        <memory name="IROM1" start="0x08000000" size="0x00200000" startup="1" default="1"/>
+        <memory name="IRAM1" start="0x20000000" size="0x00020000" default="1"/>
+        <memory name="IRAM2" start="0x20020000" size="0x00080000" default="1"/>
+      </device>
+      
+      <device Dname="STM32H745ZI">
+        <processor Pname="Cortex-M7" Punits="1"/>
+        <memory name="IROM1" start="0x08000000" size="0x00200000" startup="1" default="1"/>
+        <memory name="IRAM1" start="0x20000000" size="0x00020000" default="1"/>
+        <memory name="IRAM2" start="0x20020000" size="0x00080000" default="1"/>
+      </device>
+    </family>
+    
+    <!-- STM32L4 Series -->
+    <family Dfamily="STM32L4xx" Dvendor="STMicroelectronics:13">
+      <processor Pname="Cortex-M4" Punits="1" Pcore="Cortex-M4" Pdtz="M4" Pclk="80000000"/>
+      
+      <device Dname="STM32L476RG">
+        <processor Pname="Cortex-M4" Punits="1"/>
+        <memory name="IROM1" start="0x08000000" size="0x00100000" startup="1" default="1"/>
+        <memory name="IRAM1" start="0x20000000" size="0x00018000" default="1"/>
+      </device>
+    </family>
+  </devices>
+  
+  <!-- ============================================================================ -->
+  <!-- Components Definition with UI Variants -->
+  <!-- ============================================================================ -->
+  <components>
+    <!-- Printf Library Core Component -->
+    <component Cclass="Utilities" Cgroup="Printf" Csub="Core" Cversion="1.1.13">
+      <description>Universal STM32 Printf Bridging Library - Enables standard printf() on any STM32</description>
+      <files>
+        <file category="header" name="hal_printf.h"/>
+        <file category="source" name="hal_printf.c"/>
+        <file category="documentation" name="PRINTF_README.md"/>
+        <file category="documentation" name="HAL_PRINTF_GUIDE.md"/>
+        <file category="documentation" name="PRINTF_QUICK_REFERENCE.md"/>
+        <file category="documentation" name="PRINTF_COMPILER_GUIDE.md"/>
+        <file category="sourceCode" name="hal_printf_integration_template.c"/>
+      </files>
+      <conditions>
+        <condition id="ARMv7M">
+          <description>ARM Cortex-M device (any STM32)</description>
+          <accept Dcore="Cortex-M*" Dvendor="STMicroelectronics:*"/>
+        </condition>
+      </conditions>
+      <requirements>
+        <requirement fulfill="ARMv7M"/>
+      </requirements>
+    </component>
+    
+    <!-- Printf Auto-Configuration Component -->
+    <component Cclass="Utilities" Cgroup="Printf" Csub="Auto-Config" Cversion="1.1.13">
+      <description>Automatic Printf Configuration - Select UART and options via UI</description>
+      <files>
+        <file category="header" name="hal_printf_config.h" attr="config"/>
+      </files>
+      <conditions>
+        <condition id="ARMv7M">
+          <description>ARM Cortex-M device</description>
+          <accept Dcore="Cortex-M*" Dvendor="STMicroelectronics:*"/>
+        </condition>
+      </conditions>
+      <requirements>
+        <requirement fulfill="ARMv7M"/>
+      </requirements>
+    </component>
+    
+    <!-- Printf Auto-Detection Component (NEW) -->
+    <component Cclass="Utilities" Cgroup="Printf" Csub="Auto-Detection" Cversion="1.1.13">
+      <description>Zero-Configuration Printf - Automatically detects STM32 device type</description>
+      <files>
+        <file category="header" name="hal_printf_config_auto.h" attr="config"/>
+        <file category="documentation" name="PRINTF_AUTO_DEVICE_DETECTION.md"/>
+      </files>
+      <conditions>
+        <condition id="ARMv7M">
+          <description>ARM Cortex-M device</description>
+          <accept Dcore="Cortex-M*" Dvendor="STMicroelectronics:*"/>
+        </condition>
+      </conditions>
+      <requirements>
+        <requirement fulfill="ARMv7M"/>
+      </requirements>
+      <targetInfo name="Printf Auto-Detection Options">
+        <optionsGroup title="Auto-Initialization Method">
+          <checkBox name="EnableAutoDetection" description="Enable automatic device detection" default="true"/>
+          <checkBox name="UseMainPatch" description="Use main() function patch (linker: --wrap=main)" default="true"/>
+          <textBox name="DefaultUART" description="Default UART number (UART1 is most common)" default="1" size="1"/>
+        </optionsGroup>
+      </targetInfo>
+      <preprocessOption name="MAIN_PATCH_UART" value="DefaultUART"/>
+    </component>
+    
+    <!-- Printf Main Patch Component (for auto-detection with main patching) -->
+    <component Cclass="Utilities" Cgroup="Printf" Csub="Main-Patch" Cversion="1.1.13">
+      <description>Main Function Patch - Automatic printf initialization via linker wrapping (--wrap=main)</description>
+      <files>
+        <file category="source" name="hal_printf_main_patch.c"/>
+        <file category="header" name="hal_printf_main_patch.h"/>
+        <file category="documentation" name="MAIN_PATCH_AUTO_INIT_GUIDE.md"/>
+        <file category="documentation" name="HAL_PRINTF_GUIDE.md"/>
+      </files>
+      <conditions>
+        <condition id="ARMv7M">
+          <description>ARM Cortex-M device</description>
+          <accept Dcore="Cortex-M*" Dvendor="STMicroelectronics:*"/>
+        </condition>
+      </conditions>
+      <requirements>
+        <requirement fulfill="ARMv7M"/>
+      </requirements>
+      <targetInfo name="Main Patch Configuration">
+        <optionsGroup title="Linker Settings">
+          <description>Add to your project linker flags: --wrap=main (Keil) or -Wl,--wrap=main (GCC)</description>
+        </optionsGroup>
+      </targetInfo>
+    </component>
+    
+    <!-- Board Support Component -->
+    <component Cclass="Device" Cgroup="Board Support" Csub="Initialization" Cversion="1.1.13">
+      <description>STM32 Generic Board Initialization - GPIO, clock, and basic peripheral setup utilities</description>
+      <files>
+        <file category="header" name="board_init.h"/>
+        <file category="source" name="board_init.c"/>
+      </files>
+    </component>
+  </components>
+  
+  <!-- ============================================================================ -->
+  <!-- Examples Definition -->
+  <!-- ============================================================================ -->
+  <examples>
+    <example name="Printf Demo with USART1" folder="Examples/printf_demo" doc="README.md" version="1.1.13">
+      <description>Complete working example demonstrating printf redirection to USART1</description>
+      <board name="Generic STM32F407VG" vendor="STMicroelectronics" Dname="STM32F407VG"/>
+      <files>
+        <file category="sourceCode" name="printf_example.c"/>
+        <file category="doc" name="README.md"/>
+      </files>
+    </example>
+    
+    <example name="Printf with Auto-Device Detection" folder="Examples" doc="printf_auto_device_example.c" version="1.1.13">
+      <description>Zero-configuration example - device type automatically detected at compile time</description>
+      <board name="Generic STM32F405RG" vendor="STMicroelectronics" Dname="STM32F405RG"/>
+      <files>
+        <file category="sourceCode" name="printf_auto_device_example.c"/>
+      </files>
+    </example>
+  </examples>
+
+</package>
